@@ -27,12 +27,15 @@ interface BankInfo {
   bankName?: string;
   accountNumber?: string;
   accountName?: string;
+  swiftCode?: string;
+  [key: string]: any;
 }
 
 interface MobileMoneyInfo {
   provider?: string;
   number?: string;
   name?: string;
+  [key: string]: any;
 }
 
 interface SupportDoc {
@@ -40,6 +43,7 @@ interface SupportDoc {
   description?: string;
   bank?: BankInfo;
   mobileMoney?: MobileMoneyInfo;
+  onlineDonationNote?: string;
 }
 
 interface FamilySupportScreenProps {
@@ -103,9 +107,13 @@ export const FamilySupportScreen: React.FC<FamilySupportScreenProps> = ({ group,
     if (!supportDoc) return null;
     const bank = supportDoc.bank || {};
     const mobileMoney = supportDoc.mobileMoney || {};
-    const hasBank = bank.bankName || bank.accountNumber || bank.accountName;
-    const hasMobile = mobileMoney.provider || mobileMoney.number || mobileMoney.name;
-    if (!hasBank && !hasMobile && !supportDoc.title && !supportDoc.description) return null;
+    const hasBank = bank.bankName || bank.accountNumber || bank.accountName || Object.keys(bank).length > 0;
+    const mmEntries = Object.entries(mobileMoney).filter(([, v]) => v != null && v !== '');
+    const hasMobile = mobileMoney.provider || mobileMoney.number || mobileMoney.name || mmEntries.length > 0;
+    const hasNote = !!supportDoc.onlineDonationNote;
+    if (!hasBank && !hasMobile && !hasNote && !supportDoc.title && !supportDoc.description) return null;
+
+    const mmLabel = (key: string) => key.charAt(0).toUpperCase() + key.slice(1);
 
     return (
       <View style={styles.docCard}>
@@ -117,16 +125,22 @@ export const FamilySupportScreen: React.FC<FamilySupportScreenProps> = ({ group,
             {bank.bankName ? <Text style={styles.infoValue}>Bank: {bank.bankName}</Text> : null}
             {bank.accountNumber ? <Text style={styles.infoValue}>Account: {bank.accountNumber}</Text> : null}
             {bank.accountName ? <Text style={styles.infoValue}>Name: {bank.accountName}</Text> : null}
+            {bank.swiftCode ? <Text style={styles.infoValue}>SWIFT: {bank.swiftCode}</Text> : null}
           </View>
         )}
         {hasMobile && (
           <View style={styles.infoBlock}>
             <Text style={styles.infoLabel}>Mobile Money</Text>
-            {mobileMoney.provider ? <Text style={styles.infoValue}>Provider: {mobileMoney.provider}</Text> : null}
-            {mobileMoney.number ? <Text style={styles.infoValue}>Number: {mobileMoney.number}</Text> : null}
-            {mobileMoney.name ? <Text style={styles.infoValue}>Name: {mobileMoney.name}</Text> : null}
+            {mobileMoney.provider && mobileMoney.number ? (
+              <Text style={styles.infoValue}>{mobileMoney.provider}: {mobileMoney.number}{mobileMoney.name ? ` (${mobileMoney.name})` : ''}</Text>
+            ) : (
+              mmEntries.map(([key, value]) => (
+                <Text key={key} style={styles.infoValue}>{mmLabel(key)}: {String(value)}</Text>
+              ))
+            )}
           </View>
         )}
+        {hasNote ? <Text style={styles.docDesc}>{supportDoc.onlineDonationNote}</Text> : null}
       </View>
     );
   };
