@@ -65,7 +65,7 @@ export const fetchIdeas = async (admin: AdminAccount): Promise<Idea[]> => {
 };
 
 export const implementIdea = async (admin: AdminAccount, id: string) => {
-  const res = await apiClient.put(`${API_BASE_URL}/api/admin/ideas/${id}/implement`, {}, { headers: withAdminHeaders(admin) });
+  const res = await apiClient.put(`${API_BASE_URL}/api/admin/ideas/${id}`, { status: 'implemented' }, { headers: withAdminHeaders(admin) });
   return res.data;
 };
 
