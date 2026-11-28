@@ -3,11 +3,11 @@ const router = express.Router();
 
 const APPS = {
   'user-app': {
-    url: 'https://expo.dev/artifacts/eas/iFZs136NoaOTXrmOsr80jKA0HUt3Oj6Yu0v95l9HEH0.apk',
+    url: 'https://expo.dev/artifacts/eas/w__sQkhmXpK_Y2TpYUUBsKnTlohPTFU7TLkSWOHXBLI.apk',
     filename: 'CEP App.apk',
   },
   'admin-app': {
-    url: 'https://expo.dev/artifacts/eas/Bg4bG6t-cP5aKnRaD2zspp-1sBhK25Xn6LAuI7CQEGM.apk',
+    url: 'https://expo.dev/artifacts/eas/nAs_rLPp3dohjpQaUAFczqJYZl6TnJHBAX4tC6WQW-s.apk',
     filename: 'Admin CEP.apk',
   },
 };
