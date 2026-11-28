@@ -12,7 +12,7 @@ export default function DownloadAppPage() {
           <h3 className="text-xl font-semibold text-blue-800 mb-4">CEP App</h3>
           <p className="text-gray-600 mb-4">For choir members, family members, and visitors</p>
           <a
-            href="https://expo.dev/artifacts/eas/w__sQkhmXpK_Y2TpYUUBsKnTlohPTFU7TLkSWOHXBLI.apk"
+            href="https://expo.dev/artifacts/eas/Wsd-Xi9RHhfaa7wkn7hnw5bNiXRpbOVcZ1d-Y32tQ_I.apk"
             download="cep app.apk"
             className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition"
           >

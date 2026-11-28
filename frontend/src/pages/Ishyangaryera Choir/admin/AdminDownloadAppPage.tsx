@@ -12,7 +12,7 @@ export default function AdminDownloadAppPage() {
           <h3 className="text-xl font-semibold text-gray-800 mb-4">Admin CEP</h3>
           <p className="text-gray-600 mb-4">For family administrators and content managers</p>
           <a
-            href="https://expo.dev/artifacts/eas/nAs_rLPp3dohjpQaUAFczqJYZl6TnJHBAX4tC6WQW-s.apk"
+            href="https://expo.dev/artifacts/eas/WopRVWmDsrQ0DlpjPH7wGyU1BBbh3qz7yj72l5c48dk.apk"
             download="Admin CEP.apk"
             className="inline-block bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition"
           >
