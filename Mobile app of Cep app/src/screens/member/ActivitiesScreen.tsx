@@ -12,6 +12,7 @@ export const ActivitiesScreen: React.FC = () => {
   const getImageUrl = (activity: any) => {
     const imageUrl = activity.imageUrl || activity.image || activity.image_url;
     if (!imageUrl) return null;
+    if (imageUrl.startsWith('data:')) return imageUrl;
     if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
       return imageUrl;
     }
