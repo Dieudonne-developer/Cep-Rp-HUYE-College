@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, RefreshControl, TouchableOpacity, TextInput, Alert, Modal, ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useAuth } from '@/context/AuthContext';
-import { fetchEvents, createEvent, deleteEvent, uploadEventImage } from '@/services/adminService';
+import { fetchEvents, createEvent, deleteEvent } from '@/services/adminService';
 
 export const EventsScreen: React.FC = () => {
   const { admin } = useAuth();
@@ -30,24 +30,18 @@ export const EventsScreen: React.FC = () => {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
         allowsEditing: false,
-        quality: 0.8,
+        quality: 0.7,
+        base64: true,
       });
 
       if (!result.canceled && result.assets && result.assets[0]) {
-        setUploading(true);
-        try {
-          const data = await uploadEventImage(admin!, result.assets[0]);
-          const url = data?.url || data?.fileUrl;
-          if (url) {
-            setForm({ ...form, imageUrl: url });
-            Alert.alert('Success', 'Image uploaded');
-          } else {
-            Alert.alert('Error', 'Upload did not return an image URL');
-          }
-        } catch (e: any) {
-          Alert.alert('Error', e?.response?.data?.message || e?.message || 'Failed to upload image');
-        } finally {
-          setUploading(false);
+        const asset = result.assets[0] as any;
+        if (asset.base64) {
+          const mime = asset.mimeType || 'image/jpeg';
+          setForm({ ...form, imageUrl: `data:${mime};base64,${asset.base64}` });
+          Alert.alert('Success', 'Image attached');
+        } else {
+          Alert.alert('Error', 'Could not read image data');
         }
       }
     } catch (e: any) {

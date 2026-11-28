@@ -76,23 +76,12 @@ export default function AdminEvents() {
   }
 
   const uploadImage = async (file: File): Promise<string> => {
-    const formData = new FormData()
-    formData.append('file', file)
-    const adminRaw = localStorage.getItem('admin')
-    const admin = adminRaw ? JSON.parse(adminRaw) : {}
-    
-    const response = await fetch(`${baseUrl}/api/admin/events/upload?${groupQuery}`, {
-      method: 'POST',
-      headers: { 'X-Admin-Id': admin?.id || '', 'X-Admin-Email': admin?.email || '' },
-      body: formData
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result as string)
+      reader.onerror = () => reject(new Error('Failed to read image file'))
+      reader.readAsDataURL(file)
     })
-    
-    if (!response.ok) {
-      throw new Error('Failed to upload image')
-    }
-    
-    const data = await response.json()
-    return data.url
   }
 
   const handleSubmit = async (e: React.FormEvent) => {

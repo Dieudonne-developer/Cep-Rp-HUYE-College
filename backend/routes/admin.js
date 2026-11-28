@@ -593,7 +593,7 @@ router.get('/events', async (req, res) => {
       const eventObj = event.toObject();
       eventObj.eventDate = eventObj.eventDate || eventObj.date;
       // Ensure imageUrl uses absolute URL if it's a relative path
-      if (eventObj.imageUrl && !eventObj.imageUrl.startsWith('http')) {
+      if (eventObj.imageUrl && !eventObj.imageUrl.startsWith('http') && !eventObj.imageUrl.startsWith('data:')) {
         // If it starts with /uploads, prepend baseUrl
         if (eventObj.imageUrl.startsWith('/uploads')) {
           eventObj.imageUrl = `${baseUrl}${eventObj.imageUrl}`;
