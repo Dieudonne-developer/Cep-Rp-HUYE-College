@@ -55,7 +55,7 @@ router.get('/events', async (req, res) => {
       const eventObj = event.toObject();
       eventObj.eventDate = eventObj.eventDate || eventObj.date;
       // Ensure imageUrl uses absolute URL if it's a relative path
-      if (eventObj.imageUrl && !eventObj.imageUrl.startsWith('http')) {
+      if (eventObj.imageUrl && !eventObj.imageUrl.startsWith('http') && !eventObj.imageUrl.startsWith('data:')) {
         const host = req.get('x-forwarded-host') || req.get('host') || 'localhost:4000';
         const protocol = req.get('x-forwarded-proto') || req.protocol || 'http';
         eventObj.imageUrl = `${protocol}://${host}${eventObj.imageUrl}`;
