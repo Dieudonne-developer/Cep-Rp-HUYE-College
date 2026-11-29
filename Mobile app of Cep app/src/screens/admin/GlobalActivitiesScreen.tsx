@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl, TouchableOpacity, TextInput, Alert, ActivityIndicator } from 'react-native';
 import { useAuth } from '@/context/AuthContext';
-import { fetchGlobalActivities, createGlobalActivity, deleteGlobalActivity, uploadEventImage } from '@/services/adminService';
+import { fetchGlobalActivities, createGlobalActivity, deleteGlobalActivity } from '@/services/adminService';
 import * as ImagePicker from 'expo-image-picker';
 import { ScreenHeader } from '@/components/ScreenHeader';
 
@@ -47,24 +47,17 @@ export const GlobalActivitiesScreen: React.FC = () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: false,
-      quality: 0.8,
+      quality: 0.7,
+      base64: true,
     });
     if (!result.canceled && result.assets && result.assets[0]) {
-      const asset = result.assets[0];
-      setUploading(true);
-      try {
-        const res = await uploadEventImage(admin, asset);
-        const url = res?.url || res?.fileUrl;
-        if (url) {
-          setForm({ ...form, imageUrl: url });
-          Alert.alert('Success', 'Image uploaded');
-        } else {
-          Alert.alert('Error', 'Upload did not return an image URL');
-        }
-      } catch (e: any) {
-        Alert.alert('Error', e?.response?.data?.message || e?.message || 'Failed to upload image');
-      } finally {
-        setUploading(false);
+      const asset = result.assets[0] as any;
+      if (asset.base64) {
+        const mime = asset.mimeType || 'image/jpeg';
+        setForm({ ...form, imageUrl: `data:${mime};base64,${asset.base64}` });
+        Alert.alert('Success', 'Image attached');
+      } else {
+        Alert.alert('Error', 'Could not read image data');
       }
     }
   };

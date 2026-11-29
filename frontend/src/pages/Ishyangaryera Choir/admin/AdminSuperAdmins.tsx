@@ -137,17 +137,14 @@ export default function AdminSuperAdmins() {
   async function uploadActivityImage(file: File) {
     setActivityImgUploading(true)
     try {
-      const fd = new FormData()
-      fd.append('file', file)
-      const res = await fetch(`${baseUrl}/api/admin/events/upload`, {
-        method: 'POST',
-        headers: { 'X-Admin-Email': currentAdmin?.email || '' },
-        body: fd,
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(reader.result as string)
+        reader.onerror = () => reject(new Error('Failed to read image'))
+        reader.readAsDataURL(file)
       })
-      const data = await res.json()
-      if (data.url || data.fileUrl) setActivityForm(f => ({ ...f, imageUrl: data.url || data.fileUrl }))
-      else alert(data.message || 'Image upload failed')
-    } catch { alert('Image upload failed') }
+      setActivityForm(f => ({ ...f, imageUrl: dataUrl }))
+    } catch { alert('Image read failed') }
     setActivityImgUploading(false)
   }
   async function createGlobalActivity(e: React.FormEvent) {

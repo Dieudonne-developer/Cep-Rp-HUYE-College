@@ -212,41 +212,22 @@ export const SuperAdminsScreen: React.FC = () => {
         mediaTypes: ['images'],
         allowsEditing: true,
         aspect: [16, 9],
-        quality: 0.8,
+        quality: 0.7,
+        base64: true,
       });
 
       if (!result.canceled && result.assets && result.assets[0]) {
-        setUploadingImage(true);
-        const formData = new FormData();
-        formData.append('file', {
-          uri: result.assets[0].uri,
-          type: result.assets[0].type || 'image/jpeg',
-          name: result.assets[0].fileName || 'activity-image.jpg',
-        } as any);
-
-        const response = await fetch(`${API_BASE_URL}/api/admin/events/upload`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'multipart/form-data',
-            'X-Admin-Email': admin?.email || '',
-            'X-Admin-Group': admin?.adminGroup || '',
-            'X-Admin-ID': admin?.id || '',
-          },
-          body: formData,
-        });
-
-        const data = await response.json();
-        if (data.success || data.url || data.fileUrl) {
-          setActivityForm({ ...activityForm, imageUrl: data.url || data.fileUrl });
-          Alert.alert('Success', 'Image uploaded');
+        const asset = result.assets[0] as any;
+        if (asset.base64) {
+          const mime = asset.mimeType || 'image/jpeg';
+          setActivityForm({ ...activityForm, imageUrl: `data:${mime};base64,${asset.base64}` });
+          Alert.alert('Success', 'Image attached');
         } else {
-          Alert.alert('Error', data.message || 'Image upload failed');
+          Alert.alert('Error', 'Could not read image data');
         }
       }
     } catch (e: any) {
-      Alert.alert('Error', e?.message || 'Failed to pick or upload image');
-    } finally {
-      setUploadingImage(false);
+      Alert.alert('Error', e?.message || 'Failed to pick image');
     }
   };
 
