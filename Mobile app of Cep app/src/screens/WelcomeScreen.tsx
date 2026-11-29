@@ -29,7 +29,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onContinue }) => {
         <Text style={styles.topTitle}>WELCOME TO {title}</Text>
 
         <View style={styles.logoContainer}>
-          <Image source={require('../../assets/log.jpg')} style={styles.logo} />
+          <Image source={require('../../assets/log_new.jpeg')} style={styles.logo} />
         </View>
 
         <TouchableOpacity style={styles.button} onPress={onContinue}>

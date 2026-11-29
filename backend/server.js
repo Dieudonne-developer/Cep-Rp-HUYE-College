@@ -518,7 +518,7 @@ app.get('/api/assets/logo', async (req, res) => {
       return res.status(200).send(buffer);
     }
     // Fallback to project-root log.jpg if present
-    const rootLogoPath = path.join(__dirname, '..', 'log.jpg');
+    const rootLogoPath = path.join(__dirname, '..', 'log_new.jpeg');
     if (fs.existsSync(rootLogoPath)) {
       res.setHeader('Content-Type', 'image/jpeg');
       return fs.createReadStream(rootLogoPath).pipe(res);
