@@ -507,17 +507,9 @@ app.use('/api/home', homeRoutes);
 app.use('/api/prayer-requests', require('./routes/prayer-requests'));
 app.use('/api/download', require('./routes/download'));
 
-// Assets: logo image from DB with filesystem fallback
+// Assets: logo image from filesystem (log_new.jpeg as default)
 app.get('/api/assets/logo', async (req, res) => {
   try {
-    // Try DB first
-    const asset = await Asset.findOne({ key: 'logo' }).lean();
-    if (asset?.data) {
-      const buffer = Buffer.from(asset.data, 'base64');
-      res.setHeader('Content-Type', asset.mimeType || 'image/jpeg');
-      return res.status(200).send(buffer);
-    }
-    // Fallback to project-root log.jpg if present
     const rootLogoPath = path.join(__dirname, '..', 'log_new.jpeg');
     if (fs.existsSync(rootLogoPath)) {
       res.setHeader('Content-Type', 'image/jpeg');
