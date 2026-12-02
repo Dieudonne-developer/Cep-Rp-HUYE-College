@@ -7,6 +7,7 @@ import { API_BASE_URL } from '@/config/api';
 export const CepAboutScreen: React.FC = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
+  const logoTimestamp = Date.now();
 
   const aboutContent = `CEP RP Huye (Communauté des Étudiants Pentecôtistes à RP Huye) is a fellowship of Pentecostal students who serve and worship God at RP Huye College. The community was founded in 2015, when new students joined the college and felt the need to create a place where they could worship freely and grow spiritually together.
 
@@ -31,7 +32,7 @@ CEP RP Huye remains a shining light at RP Huye College — a place where student
       >
         <View style={styles.logoContainer}>
           <Image
-            source={{ uri: `${API_BASE_URL}/api/assets/logo` }}
+            source={{ uri: `${API_BASE_URL}/api/assets/logo?t=${logoTimestamp}` }}
             style={styles.logo}
             resizeMode="contain"
           />
