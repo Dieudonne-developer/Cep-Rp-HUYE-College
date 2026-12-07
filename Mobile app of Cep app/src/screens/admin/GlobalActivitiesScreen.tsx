@@ -114,40 +114,46 @@ export const GlobalActivitiesScreen: React.FC = () => {
 
       {showForm && (
         <View style={styles.form}>
+          <Text style={styles.label}>Title *</Text>
           <TextInput
             style={styles.input}
-            placeholder="Title *"
+            placeholder="Enter activity title"
             value={form.title}
             onChangeText={(v) => setForm({ ...form, title: v })}
           />
+          <Text style={styles.label}>Date</Text>
           <TextInput
             style={styles.input}
-            placeholder="Date (YYYY-MM-DD)"
+            placeholder="YYYY-MM-DD"
             value={form.eventDate}
             onChangeText={(v) => setForm({ ...form, eventDate: v })}
           />
+          <Text style={styles.label}>Time</Text>
           <TextInput
             style={styles.input}
-            placeholder="Time (e.g., 10:00)"
+            placeholder="e.g., 10:00"
             value={form.eventTime}
             onChangeText={(v) => setForm({ ...form, eventTime: v })}
           />
+          <Text style={styles.label}>Location</Text>
           <TextInput
             style={styles.input}
-            placeholder="Location"
+            placeholder="Enter location"
             value={form.location}
             onChangeText={(v) => setForm({ ...form, location: v })}
           />
+          <Text style={styles.label}>Description</Text>
           <TextInput
             style={[styles.input, styles.textArea]}
-            placeholder="Description"
+            placeholder="Enter description"
             value={form.description}
             onChangeText={(v) => setForm({ ...form, description: v })}
             multiline
           />
+          <Text style={styles.label}>Image URL</Text>
           <TextInput
             style={styles.input}
-            placeholder="Image URL (optional)"
+            placeholder="Optional image URL"
             value={form.imageUrl}
             onChangeText={(v) => setForm({ ...form, imageUrl: v })}
             autoCapitalize="none"
@@ -229,6 +235,13 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     borderWidth: 1,
     borderColor: '#e2e8f0'
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#334155',
+    marginBottom: 4,
+    marginTop: 8,
   },
   input: {
     borderWidth: 1,

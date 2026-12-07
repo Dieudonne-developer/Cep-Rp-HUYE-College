@@ -127,33 +127,38 @@ export const EventsScreen: React.FC = () => {
               </TouchableOpacity>
             </View>
             <ScrollView style={styles.modalBody}>
+              <Text style={styles.label}>Title *</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Title *"
+                placeholder="Enter event title"
                 value={form.title}
                 onChangeText={v => setForm({ ...form, title: v })}
               />
+              <Text style={styles.label}>Date</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Date (YYYY-MM-DD)"
+                placeholder="YYYY-MM-DD"
                 value={form.eventDate}
                 onChangeText={v => setForm({ ...form, eventDate: v })}
               />
+              <Text style={styles.label}>Time</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Time (e.g., 10:00)"
+                placeholder="e.g., 10:00"
                 value={form.eventTime}
                 onChangeText={v => setForm({ ...form, eventTime: v })}
               />
+              <Text style={styles.label}>Location</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Location"
+                placeholder="Enter location"
                 value={form.location}
                 onChangeText={v => setForm({ ...form, location: v })}
               />
+              <Text style={styles.label}>Description</Text>
               <TextInput
                 style={[styles.input, styles.textArea]}
-                placeholder="Description"
+                placeholder="Enter description"
                 value={form.description}
                 onChangeText={v => setForm({ ...form, description: v })}
                 multiline
@@ -195,6 +200,7 @@ const styles = StyleSheet.create({
   modalTitle: { fontSize: 20, fontWeight: '700', color: '#0f172a' },
   modalClose: { fontSize: 28, color: '#64748b' },
   modalBody: { padding: 20 },
+  label: { fontSize: 14, fontWeight: '600', color: '#334155', marginBottom: 4, marginTop: 8 },
   input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 8, padding: 12, marginBottom: 12, fontSize: 16 },
   textArea: { minHeight: 100, textAlignVertical: 'top' },
   imageButton: { backgroundColor: '#f1f5f9', borderRadius: 8, padding: 12, alignItems: 'center', marginTop: 8 },

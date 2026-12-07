@@ -166,6 +166,13 @@ const styles = StyleSheet.create({
     color: '#0f172a',
     marginBottom: 12
   },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#334155',
+    marginBottom: 4,
+    marginTop: 8,
+  },
   input: {
     borderWidth: 1,
     borderColor: '#cbd5e1',

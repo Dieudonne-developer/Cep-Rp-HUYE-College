@@ -248,23 +248,26 @@ export const ManageAdminsScreen: React.FC = () => {
               </TouchableOpacity>
             </View>
             <ScrollView style={styles.modalBody}>
+              <Text style={styles.label}>Email *</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Email *"
+                placeholder="Enter email"
                 value={formData.email}
                 onChangeText={(v) => setFormData({ ...formData, email: v })}
                 autoCapitalize="none"
                 keyboardType="email-address"
               />
+              <Text style={styles.label}>Username *</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Username *"
+                placeholder="Enter username"
                 value={formData.username}
                 onChangeText={(v) => setFormData({ ...formData, username: v })}
               />
+              <Text style={styles.label}>Phone Number</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Phone Number"
+                placeholder="Enter phone number"
                 value={formData.contactNumber}
                 onChangeText={(v) => setFormData({ ...formData, contactNumber: v })}
                 keyboardType="phone-pad"
@@ -441,6 +444,13 @@ const styles = StyleSheet.create({
   },
   modalBody: {
     padding: 20
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#334155',
+    marginBottom: 4,
+    marginTop: 8,
   },
   input: {
     borderWidth: 1,

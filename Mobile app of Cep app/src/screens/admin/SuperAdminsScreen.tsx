@@ -405,12 +405,14 @@ export const SuperAdminsScreen: React.FC = () => {
               {globalTab === 'Activities' && (
                 <View style={styles.section}>
                   <View style={styles.form}>
+                    <Text style={styles.label}>Title *</Text>
                     <TextInput
                       style={styles.input}
-                      placeholder="Title *"
+                      placeholder="Enter activity title"
                       value={activityForm.title}
                       onChangeText={v => setActivityForm({ ...activityForm, title: v })}
                     />
+                    <Text style={styles.label}>Image</Text>
                     <TouchableOpacity style={styles.fileInputBtn} onPress={handlePickImage} disabled={uploadingImage}>
                       <Text style={styles.fileInputBtnText}>{uploadingImage ? 'Uploading...' : 'Choose File'}</Text>
                     </TouchableOpacity>
@@ -422,27 +424,31 @@ export const SuperAdminsScreen: React.FC = () => {
                         {activityForm.imageUrl}
                       </Text>
                     )}
+                    <Text style={styles.label}>Date</Text>
                     <TextInput
                       style={styles.input}
-                      placeholder="Date (YYYY-MM-DD)"
+                      placeholder="YYYY-MM-DD"
                       value={activityForm.eventDate}
                       onChangeText={v => setActivityForm({ ...activityForm, eventDate: v })}
                     />
+                    <Text style={styles.label}>Time</Text>
                     <TextInput
                       style={styles.input}
-                      placeholder="Time (e.g., 10:00)"
+                      placeholder="e.g., 10:00"
                       value={activityForm.eventTime}
                       onChangeText={v => setActivityForm({ ...activityForm, eventTime: v })}
                     />
+                    <Text style={styles.label}>Location</Text>
                     <TextInput
                       style={styles.input}
-                      placeholder="Location"
+                      placeholder="Enter location"
                       value={activityForm.location}
                       onChangeText={v => setActivityForm({ ...activityForm, location: v })}
                     />
+                    <Text style={styles.label}>Description</Text>
                     <TextInput
                       style={[styles.input, styles.textArea]}
-                      placeholder="Description"
+                      placeholder="Enter description"
                       value={activityForm.description}
                       onChangeText={v => setActivityForm({ ...activityForm, description: v })}
                       multiline
@@ -739,6 +745,13 @@ const styles = StyleSheet.create({
   globalTabTextActive: { color: '#ffffff' },
   section: {},
   form: { backgroundColor: '#ffffff', borderRadius: 8, padding: 12, borderWidth: 1, borderColor: '#e5e7eb', marginBottom: 16 },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#334155',
+    marginBottom: 4,
+    marginTop: 8,
+  },
   input: {
     borderWidth: 1,
     borderColor: '#d1d5db',
