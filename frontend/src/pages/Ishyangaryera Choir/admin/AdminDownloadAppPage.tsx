@@ -13,7 +13,7 @@ export default function AdminDownloadAppPage() {
           <p className="text-gray-600 mb-4">For family administrators and content managers</p>
           <a
             href="/downloads/ce-admin.apk"
-            download="CE ADMIN.apk"
+            download="Admin CEP.apk"
             className="inline-block bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition"
           >
             Download Admin App

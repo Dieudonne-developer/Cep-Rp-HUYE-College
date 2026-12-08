@@ -4,7 +4,7 @@ const appJson = require('./app.json');
 module.exports = {
   expo: {
     ...appJson.expo,
-    name: IS_USER ? 'CEP APP' : 'CE ADMIN',
+    name: IS_USER ? 'CEP APP' : 'Admin CEP',
     slug: 'dieudonne-ntarindwa',
     icon: IS_USER ? './assets/cep_logo.png' : './assets/icon_admin.png',
     ios: {
